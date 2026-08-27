@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun ke-48 Bunda Tercinta! 💖</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800;900&family=Sacramento&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        nunito: ['Nunito', 'sans-serif'],
+                        hand: ['Caveat', 'cursive'],
+                        script: ['Sacramento', 'cursive'],
+                    },
+                    colors: {
+                        pastel: {
+                            pink: '#FFD1DC',
+                            darkpink: '#FF6584',
+                            purple: '#E8D7FF',
+                            yellow: '#FFF3B0',
+                            peach: '#FFE5D9',
+                            cream: '#FFF9F4'
+                        }
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-12px) rotate(3deg)' },
+                        },
+                        pulseCute: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.06)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-4deg)' },
+                            '50%': { transform: 'rotate(4deg)' },
+                        },
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.5) translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+                        }
+                    },
+                    animation: {
+                        float: 'float 3.5s ease-in-out infinite',
+                        floatSlow: 'float 5s ease-in-out infinite',
+                        pulseCute: 'pulseCute 2s ease-in-out infinite',
+                        wiggle: 'wiggle 0.8s ease-in-out infinite',
+                        popIn: 'popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #FFE4E6 0%, #FFF1F2 30%, #F5E6FF 70%, #FFEBE7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Floating background elements */
+        .bg-sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+            animation: floatSlow 6s ease-in-out infinite alternate;
+        }
+
+        /* Envelope CSS Animation */
+        .envelope-wrapper {
+            perspective: 1000px;
+        }
+        .envelope-flap {
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out;
+        }
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFE4E6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FDA4AF;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FB7185;
+        }
+    </style>
+</head>
+<body class="font-nunito text-gray-700 relative pb-20">
+
+    <!-- Floating Background Particles -->
+    <div class="bg-sparkle top-10 left-5 text-3xl text-pink-300"><i class="fa-solid fa-heart"></i></div>
+    <div class="bg-sparkle top-40 right-8 text-2xl text-purple-300" style="animation-delay: 1s;"><i class="fa-solid fa-star"></i></div>
+    <div class="bg-sparkle bottom-20 left-12 text-4xl text-yellow-300" style="animation-delay: 2s;"><i class="fa-solid fa-sparkles"></i> ✨</div>
+    <div class="bg-sparkle bottom-48 right-10 text-3xl text-pink-400" style="animation-delay: 1.5s;"><i class="fa-solid fa-cake-candles"></i></div>
+    <div class="bg-sparkle top-1/2 left-4 text-2xl text-rose-300" style="animation-delay: 0.8s;"><i class="fa-solid fa-cloud"></i> 🌸</div>
+
+    <!-- Music Player Floating Toggle Button -->
+    <div class="fixed top-4 right-4 z-50 flex items-center gap-2">
+        <button id="musicToggleBtn" onclick="toggleAudioMusic()" class="bg-white/90 backdrop-blur-md shadow-lg border-2 border-pink-300 hover:border-pink-400 text-pink-500 rounded-full px-4 py-2 text-sm font-bold flex items-center gap-2 transition-all transform hover:scale-105 active:scale-95">
+            <i id="musicIcon" class="fa-solid fa-music text-pink-500 animate-spin" style="animation-duration: 4s;"></i>
+            <span id="musicText">Musik: ON 🎵</span>
+        </button>
+    </div>
+
+    <!-- Container Utama -->
+    <main class="max-w-3xl mx-auto px-4 pt-8 relative z-10">
+
+        <!-- Header Cute Banner -->
+        <header class="text-center mb-8 relative">
+            <div class="inline-block bg-white/85 backdrop-blur-sm border-2 border-pink-200 shadow-md rounded-full px-6 py-2 mb-3 animate-bounce">
+                <span class="text-xs md:text-sm font-extrabold text-pink-500 tracking-wider uppercase">
+                    🎉 Hari Spesial Malaikat Tak Bersayapku 🎉
+                </span>
+            </div>
+            
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-rose-600 drop-shadow-sm tracking-tight leading-tight">
+                Selamat Ulang Tahun Ke-48
+            </h1>
+            <p class="font-script text-4xl sm:text-5xl text-pink-600 mt-1">
+                Bunda Tercinta ✨💖
+            </p>
+            <p class="text-gray-600 text-sm md:text-base mt-2 max-w-lg mx-auto font-medium">
+                Doa terbaik dan cinta tanpa batas selalu mengalir untuk wanita terhebat di dunia dari anakmu tercinta.
+            </p>
+        </header>
+
+        <!-- ======================================================== -->
+        <!-- SECTION 1: AUTO-SLIDER 5 FOTO BUNDA                      -->
+        <!-- ======================================================== -->
+        <section class="mb-12">
+            <div class="bg-white/80 backdrop-blur-md rounded-3xl p-4 sm:p-6 shadow-xl border-4 border-pink-200 relative overflow-hidden">
+                <!-- Cute Pin Decor -->
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 text-2xl z-20">📌</div>
+
+                <div class="flex items-center justify-between mb-3 px-2">
+                    <span class="text-xs sm:text-sm font-bold text-pink-500 flex items-center gap-1.5">
+                        <i class="fa-solid fa-camera-retro"></i> Galeri Kenangan Terindah Bunda
+                    </span>
+                    <span id="slideIndicatorBadge" class="text-xs bg-pink-100 text-pink-600 font-bold px-2.5 py-1 rounded-full">
+                        Foto 1 dari 5
+                    </span>
+                </div>
+
+                <!-- Carousel Frame -->
+                <div class="relative w-full aspect-[4/3] sm:aspect-[16/10] overflow-hidden rounded-2xl bg-pink-50 shadow-inner group">
+                    
+                    <!-- Slides Container -->
+                    <div id="carouselTrack" class="flex w-full h-full transition-transform duration-700 ease-in-out">
+                        
+                        <!-- Slide 1 -->
+                        <div class="w-full h-full flex-shrink-0 relative">
+                            <img src="https://www.upload.ee/image/19695058/WhatsApp_Image_2026-08-26_at_22.10.11__1_.jpeg" 
+                                 alt="Senyum Cantik Bunda" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=80'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-4 sm:p-6">
+                                <div class="text-white">
+                                    <span class="bg-rose-500 text-white text-xs px-2.5 py-0.5 rounded-full font-bold">Momen 1</span>
+                                    <h3 class="text-lg sm:text-xl font-bold mt-1 drop-shadow">Senyum Terindah yang Menghangatkan Rumah 🌸</h3>
+                                    <p class="text-xs sm:text-sm text-pink-100">Bunda adalah pelita yang selalu memberi kebahagiaan.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="w-full h-full flex-shrink-0 relative">
+                            <img src="https://www.upload.ee/image/19695060/WhatsApp_Image_2026-08-26_at_22.10.11.jpeg" 
+                                 alt="Bunda Tangguh" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1000&q=80'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-4 sm:p-6">
+                                <div class="text-white">
+                                    <span class="bg-pink-500 text-white text-xs px-2.5 py-0.5 rounded-full font-bold">Momen 2</span>
+                                    <h3 class="text-lg sm:text-xl font-bold mt-1 drop-shadow">Wanita Terhebat & Paling Kuat 🌷</h3>
+                                    <p class="text-xs sm:text-sm text-pink-100">Terima kasih atas segala pengorbanan yang tak terhingga.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3 -->
+                        <div class="w-full h-full flex-shrink-0 relative">
+                            <img src="https://www.upload.ee/image/19695061/WhatsApp_Image_2026-08-26_at_22.10.12__1_.jpeg" 
+                                 alt="Kasih Sayang Bunda" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1000&q=80'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-4 sm:p-6">
+                                <div class="text-white">
+                                    <span class="bg-purple-500 text-white text-xs px-2.5 py-0.5 rounded-full font-bold">Momen 3</span>
+                                    <h3 class="text-lg sm:text-xl font-bold mt-1 drop-shadow">Kasih Sayang yang Tulus Tanpa Pamrih ✨</h3>
+                                    <p class="text-xs sm:text-sm text-pink-100">Pelukan hangat Bunda selalu jadi tempat pulang ternyaman.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 4 -->
+                        <div class="w-full h-full flex-shrink-0 relative">
+                            <img src="https://www.upload.ee/image/19695063/WhatsApp_Image_2026-08-26_at_22.10.12__2_.jpeg" 
+                                 alt="Tawa Ceria Bunda" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1000&q=80'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-4 sm:p-6">
+                                <div class="text-white">
+                                    <span class="bg-rose-500 text-white text-xs px-2.5 py-0.5 rounded-full font-bold">Momen 4</span>
+                                    <h3 class="text-lg sm:text-xl font-bold mt-1 drop-shadow">Semoga Bahagia & Sehat Selalu 🎂</h3>
+                                    <p class="text-xs sm:text-sm text-pink-100">Melihat Bunda tersenyum adalah kebahagiaan terbesar Para.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 5 -->
+                        <div class="w-full h-full flex-shrink-0 relative">
+                            <img src="https://www.upload.ee/image/19695064/WhatsApp_Image_2026-08-26_at_22.10.12.jpeg" 
+                                 alt="Bunda Bidadari Syurga" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1000&q=80'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-4 sm:p-6">
+                                <div class="text-white">
+                                    <span class="bg-pink-600 text-white text-xs px-2.5 py-0.5 rounded-full font-bold">Momen 5</span>
+                                    <h3 class="text-lg sm:text-xl font-bold mt-1 drop-shadow">I Love You So Much, Bunda! 💖</h3>
+                                    <p class="text-xs sm:text-sm text-pink-100">Selamat Ulang Tahun Ke-48 Tahun dari Para.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Left & Right Arrow Buttons -->
+                    <button onclick="prevSlide()" class="absolute left-2.5 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-pink-600 p-2.5 rounded-full shadow-lg transition-all transform hover:scale-110 active:scale-90">
+                        <i class="fa-solid fa-chevron-left text-sm"></i>
+                    </button>
+                    <button onclick="nextSlide()" class="absolute right-2.5 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-pink-600 p-2.5 rounded-full shadow-lg transition-all transform hover:scale-110 active:scale-90">
+                        <i class="fa-solid fa-chevron-right text-sm"></i>
+                    </button>
+                </div>
+
+                <!-- Navigation Dots -->
+                <div class="flex justify-center items-center gap-2 mt-4" id="carouselDots">
+                    <!-- Dots will be populated by JS -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ======================================================== -->
+        <!-- SECTION 2: SURPRISE GIFT & ENVELOPE INTERACTIVE ZONE    -->
+        <!-- ======================================================== -->
+        <section class="mb-8 text-center">
+            
+            <div class="bg-white/85 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-pink-300 relative min-h-[380px] flex flex-col items-center justify-center">
+
+                <!-- Step Title / Instruction Badge -->
+                <div id="interactionHint" class="mb-6">
+                    <span class="inline-flex items-center gap-2 bg-gradient-to-r from-pink-500 to-rose-500 text-white text-sm sm:text-base font-extrabold px-5 py-2 rounded-full shadow-md animate-pulseCute">
+                        <i class="fa-solid fa-hand-pointer animate-bounce"></i>
+                        <span id="hintText">Ketuk 2 KALI (Double Click) Kotak Kado di Bawah Ini! 🎁</span>
+                    </span>
+                    <p id="hintSubtext" class="text-xs text-gray-500 mt-2 font-semibold">Ada kejutan spesial yang disiapkan khusus untuk Bunda~</p>
+                </div>
+
+                <!-- STAGE A: THE GIFT BOX (Requires Double Click / 2 Taps) -->
+                <div id="giftBoxContainer" class="cursor-pointer select-none relative group transition-all duration-300 transform hover:scale-105">
+                    
+                    <!-- Tap Counter Badge for Touch Screens -->
+                    <div id="tapBadge" class="absolute -top-4 right-0 bg-yellow-400 text-rose-800 text-xs font-black px-2.5 py-1 rounded-full shadow border-2 border-white animate-bounce hidden">
+                        Klik 1x lagi! ✨
+                    </div>
+
+                    <!-- Cute SVG Animated Gift Box -->
+                    <div class="w-44 h-44 sm:w-52 sm:h-52 relative animate-float">
+                        <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-2xl">
+                            <!-- Glow shadow -->
+                            <ellipse cx="100" cy="180" rx="70" ry="14" fill="#F472B6" opacity="0.3" />
+                            
+                            <!-- Box Body -->
+                            <rect x="35" y="80" width="130" height="95" rx="14" fill="#F43F5E" />
+                            <!-- Box Stripe Ribbon Vert -->
+                            <rect x="87" y="80" width="26" height="95" fill="#FDE047" />
+                            <!-- Box Stripe Ribbon Horiz -->
+                            <rect x="35" y="118" width="130" height="24" fill="#FDE047" />
+
+                            <!-- Box Lid -->
+                            <rect x="25" y="62" width="150" height="26" rx="8" fill="#E11D48" />
+                            <!-- Lid Ribbon -->
+                            <rect x="87" y="62" width="26" height="26" fill="#FACC15" />
+
+                            <!-- Ribbon Bow Top -->
+                            <path d="M100 62 C70 20, 30 50, 95 62 Z" fill="#FDE047" />
+                            <path d="M100 62 C130 20, 170 50, 105 62 Z" fill="#FDE047" />
+                            <circle cx="100" cy="62" r="11" fill="#EAB308" />
+                            
+                            <!-- Sparkles on Gift -->
+                            <circle cx="55" cy="105" r="3" fill="#FFF" opacity="0.8" />
+                            <circle cx="145" cy="150" r="4" fill="#FFF" opacity="0.8" />
+                            <circle cx="140" cy="98" r="2.5" fill="#FFF" opacity="0.8" />
+                        </svg>
+
+                        <!-- Floating prompt text on hover -->
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="bg-black/60 backdrop-blur-sm text-yellow-300 text-xs font-black px-3 py-1.5 rounded-full opacity-90 group-hover:scale-110 transition-transform">
+                                🎁 KLIK 2X
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- STAGE B: THE ENVELOPE (Appears after Gift is opened, Requires 1 Click) -->
+                <div id="envelopeContainer" class="hidden cursor-pointer select-none transition-all duration-500 animate-popIn">
+                    <div class="envelope-wrapper relative w-56 h-40 sm:w-64 sm:h-44 bg-rose-400 rounded-2xl shadow-2xl flex items-center justify-center border-4 border-white transform hover:scale-105 transition-transform group">
+                        
+                        <!-- Flap -->
+                        <div class="absolute top-0 left-0 right-0 h-24 bg-rose-500 rounded-t-2xl clip-path-flap envelope-flap border-b-2 border-rose-600 flex items-start justify-center pt-2">
+                            <div class="w-8 h-8 bg-yellow-300 rounded-full flex items-center justify-center text-rose-600 shadow-md">
+                                <i class="fa-solid fa-heart text-sm"></i>
+                            </div>
+                        </div>
+
+                        <!-- Envelope Front Fold -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-rose-400 via-rose-300 to-rose-400 rounded-2xl flex flex-col items-center justify-center p-4">
+                            <i class="fa-solid fa-envelope-open-text text-4xl text-white mb-2 animate-bounce"></i>
+                            <span class="text-xs font-black text-white bg-rose-600/80 px-3 py-1 rounded-full shadow">
+                                ✉️ KLIK 1X UNTUK BUKA
+                            </span>
+                            <span class="text-[11px] text-pink-100 font-bold mt-1">Surat Khusus dari Para</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Cute Floating Action Quick Wishes -->
+        <div class="flex flex-wrap justify-center gap-3 mb-8">
+            <button onclick="triggerHeartRain()" class="bg-white/90 hover:bg-pink-50 border-2 border-pink-300 text-pink-600 font-bold px-4 py-2 rounded-full shadow text-xs sm:text-sm flex items-center gap-2 transition-transform active:scale-95">
+                <i class="fa-solid fa-heart text-red-500 animate-pulse"></i> Hujan Kasih Sayang
+            </button>
+            <button onclick="triggerConfettiCannon()" class="bg-white/90 hover:bg-yellow-50 border-2 border-yellow-300 text-yellow-700 font-bold px-4 py-2 rounded-full shadow text-xs sm:text-sm flex items-center gap-2 transition-transform active:scale-95">
+                <i class="fa-solid fa-fireworks text-yellow-500"></i> Ledakan Kembang Api
+            </button>
+            <button onclick="triggerBalloons()" class="bg-white/90 hover:bg-purple-50 border-2 border-purple-300 text-purple-600 font-bold px-4 py-2 rounded-full shadow text-xs sm:text-sm flex items-center gap-2 transition-transform active:scale-95">
+                <i class="fa-solid fa-gift text-purple-500"></i> Balon Ceria
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-gray-500 font-semibold mt-10">
+            Dibuat dengan segenap cinta & kasih sayang yang mendalam untuk Bunda tercinta 💕<br>
+            <span class="text-pink-500 font-bold">© 2026 - Syahrulatala Anapara Noorsy (Para)</span>
+        </footer>
+
+    </main>
+
+
+    <!-- ======================================================== -->
+    <!-- MODAL / POPUP: SURAT UCAPAN DARI SYAHRULATALA (PARA)     -->
+    <!-- ======================================================== -->
+    <div id="letterModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        
+        <div id="letterCard" class="bg-[#FFFDF9] w-full max-w-lg rounded-3xl shadow-2xl border-4 border-pink-300 relative overflow-hidden transform scale-90 transition-transform duration-300 max-h-[90vh] flex flex-col">
+            
+            <!-- Top Vintage Stamp & Deco -->
+            <div class="bg-gradient-to-r from-pink-400 via-rose-400 to-pink-500 px-6 py-4 text-white flex items-center justify-between relative">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">💌</span>
+                    <div>
+                        <h3 class="font-extrabold text-base sm:text-lg leading-tight">Surat Tulus Untuk Bunda</h3>
+                        <p class="text-[11px] text-pink-100">Ulang Tahun Ke-48 Tahun Tercinta</p>
+                    </div>
+                </div>
+                
+                <button onclick="closeLetterModal()" class="w-8 h-8 bg-white/20 hover:bg-white text-white hover:text-rose-600 rounded-full flex items-center justify-center transition-colors text-sm font-bold">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Letter Body with Cute Scroll -->
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-4 text-gray-800 text-sm sm:text-base leading-relaxed bg-[radial-gradient(#FCE7F3_1px,transparent_1px)] [background-size:16px_16px]">
+                
+                <!-- Dear Bunda -->
+                <div class="border-b-2 border-dashed border-pink-200 pb-3">
+                    <p class="font-script text-3xl sm:text-4xl text-rose-600 font-bold">
+                        Bunda Tersayang... 🌸
+                    </p>
+                </div>
+
+                <!-- Main Message as Requested -->
+                <p class="font-medium text-gray-700 text-justify indent-6">
+                    <span class="text-pink-600 font-bold">Para hanya bisa memberikan hadiah ini karena Para belum menghasilkan uang dan bekerja</span>, besok setelah Para bekerja, <span class="text-pink-600 font-bold underline decoration-pink-300">Para berjanji akan memberikan hadiah yang sempurna untuk Bunda</span>.
+                </p>
+
+                <p class="font-medium text-gray-700 text-justify indent-6">
+                    Terima kasih Bunda yang tak terhingga telah merawat, membimbing, dan selalu mendoakan Para dengan penuh keikhlasan dan ketulusan sepanjang hidup Para. Bunda adalah wanita paling tangguh, hebat, dan berharga di dunia ini.
+                </p>
+
+                <!-- Big Birthday Highlight -->
+                <div class="my-4 p-4 rounded-2xl bg-gradient-to-br from-pink-100 via-rose-50 to-purple-100 border-2 border-pink-300 text-center shadow-inner">
+                    <p class="text-xs uppercase tracking-widest text-pink-500 font-extrabold">Doa Terbaik Dari Lubuk Hati</p>
+                    <h4 class="text-lg sm:text-xl font-black text-rose-600 my-1 font-nunito">
+                        "Selamat Ulang Tahun Yang Ke 48 Bunda, Semoga panjang umur dan berkah selalu.. Aaminn" 🤲✨
+                    </h4>
+                    <p class="text-xs text-gray-600 italic">Semoga kesehatan, ketenangan hati, dan limpahan rezeki selalu menyertai setiap langkah Bunda.</p>
+                </div>
+
+                <!-- Signature from Syahrulatala Anapara Noorsy -->
+                <div class="pt-4 flex flex-col items-end text-right">
+                    <p class="text-xs text-gray-500 font-semibold">Tertanda dengan penuh cinta,</p>
+                    <p class="font-hand text-2xl sm:text-3xl text-rose-600 font-bold mt-1">
+                        Syahrulatala Anapara Noorsy
+                    </p>
+                    <span class="text-xs bg-pink-100 text-pink-700 font-extrabold px-3 py-1 rounded-full mt-1">
+                        (Anakmu tersayang, Para) 💕
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- Modal Footer Buttons -->
+            <div class="p-4 bg-gray-50 border-t border-pink-100 flex flex-wrap gap-2 justify-end">
+                <button onclick="triggerCelebrationBurst()" class="bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow transition-transform transform active:scale-95 flex items-center gap-2">
+                    <i class="fa-solid fa-sparkles"></i> Peluk & Doa Untuk Bunda 💖
+                </button>
+                <button onclick="closeLetterModal()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full transition-colors">
+                    Tutup Surat
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ======================================================== -->
+    <!-- JAVASCRIPT LOGIC & INTERACTIONS                          -->
+    <!-- ======================================================== -->
+    <script>
+        /* ---------------------------------------------------- */
+        /* 1. CAROUSEL AUTO-SLIDE LOGIC (5 PHOTOS)              */
+        /* ---------------------------------------------------- */
+        let currentSlide = 0;
+        const totalSlides = 5;
+        const track = document.getElementById('carouselTrack');
+        const dotsContainer = document.getElementById('carouselDots');
+        const indicatorBadge = document.getElementById('slideIndicatorBadge');
+        let slideInterval = null;
+
+        // Create Indicators Dots
+        function initDots() {
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('button');
+                dot.className = `h-2.5 rounded-full transition-all duration-300 ${i === 0 ? 'w-8 bg-pink-500' : 'w-2.5 bg-pink-200'}`;
+                dot.onclick = () => goToSlide(i);
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function updateSlideUI() {
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            indicatorBadge.innerText = `Foto ${currentSlide + 1} dari ${totalSlides}`;
+            
+            // Update dots
+            const dots = dotsContainer.children;
+            for (let i = 0; i < dots.length; i++) {
+                if (i === currentSlide) {
+                    dots[i].className = 'h-2.5 w-8 bg-pink-500 rounded-full transition-all duration-300';
+                } else {
+                    dots[i].className = 'h-2.5 w-2.5 bg-pink-200 rounded-full transition-all duration-300';
+                }
+            }
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlideUI();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlideUI();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlideUI();
+            resetSlideTimer();
+        }
+
+        function startSlideTimer() {
+            if (!slideInterval) {
+                slideInterval = setInterval(nextSlide, 3500); // 3.5 detik per slide
+            }
+        }
+
+        function resetSlideTimer() {
+            clearInterval(slideInterval);
+            slideInterval = null;
+            startSlideTimer();
+        }
+
+        initDots();
+        startSlideTimer();
+
+
+        /* ---------------------------------------------------- */
+        /* 2. SURPRISE GIFT BOX & ENVELOPE INTERACTION          */
+        /* ---------------------------------------------------- */
+        const giftBoxContainer = document.getElementById('giftBoxContainer');
+        const envelopeContainer = document.getElementById('envelopeContainer');
+        const hintText = document.getElementById('hintText');
+        const hintSubtext = document.getElementById('hintSubtext');
+        const tapBadge = document.getElementById('tapBadge');
+        const letterModal = document.getElementById('letterModal');
+        const letterCard = document.getElementById('letterCard');
+
+        let tapCount = 0;
+        let lastTapTime = 0;
+
+        // Sound Effects using Web Audio API Synthesizer (No external audio file errors)
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSoundPop() {
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.15);
+            } catch (e) {
+                // Audio context may require gesture
+            }
+        }
+
+        function playSoundChime() {
+            try {
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C, E, G, High C
+                notes.forEach((freq, idx) => {
+                    setTimeout(() => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.value = freq;
+                        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start();
+                        osc.stop(audioCtx.currentTime + 0.4);
+                    }, idx * 100);
+                });
+            } catch (e) {}
+        }
+
+        // Open Gift Box function
+        function openGiftBox() {
+            playSoundChime();
+            triggerConfettiCannon();
+
+            // Hide Gift Box, Show Envelope
+            giftBoxContainer.classList.add('hidden');
+            envelopeContainer.classList.remove('hidden');
+
+            // Update Hint
+            hintText.innerHTML = `Hebat! Sekarang KLIK 1X Amplop Suratnya! ✉️✨`;
+            hintSubtext.innerText = `Bunda, buka surat spesial dari Syahrulatala Anapara Noorsy ya~`;
+        }
+
+        // Double click handler for mouse & double tap handler for mobile
+        giftBoxContainer.addEventListener('dblclick', function(e) {
+            e.preventDefault();
+            openGiftBox();
+        });
+
+        // Touch double tap handler
+        giftBoxContainer.addEventListener('touchend', function(e) {
+            const currentTime = new Date().getTime();
+            const tapLength = currentTime - lastTapTime;
+            
+            if (tapLength < 400 && tapLength > 0) {
+                // Double tap detected!
+                e.preventDefault();
+                openGiftBox();
+            } else {
+                // First tap
+                playSoundPop();
+                tapBadge.classList.remove('hidden');
+                setTimeout(() => {
+                    tapBadge.classList.add('hidden');
+                }, 1500);
+            }
+            lastTapTime = currentTime;
+        });
+
+        // Fallback for click if user is on mouse and clicks once
+        giftBoxContainer.addEventListener('click', function() {
+            tapCount++;
+            playSoundPop();
+            if (tapCount === 1) {
+                tapBadge.classList.remove('hidden');
+                setTimeout(() => {
+                    tapCount = 0;
+                    tapBadge.classList.add('hidden');
+                }, 1500);
+            } else if (tapCount >= 2) {
+                openGiftBox();
+                tapCount = 0;
+            }
+        });
+
+
+        /* ---------------------------------------------------- */
+        /* 3. ENVELOPE SINGLE-CLICK -> OPEN LETTER MODAL        */
+        /* ---------------------------------------------------- */
+        envelopeContainer.addEventListener('click', function() {
+            playSoundChime();
+            triggerHeartRain();
+            triggerConfettiCannon();
+
+            // Open Modal
+            letterModal.classList.remove('hidden');
+            setTimeout(() => {
+                letterModal.classList.remove('opacity-0');
+                letterCard.classList.remove('scale-90');
+                letterCard.classList.add('scale-100');
+            }, 50);
+        });
+
+        function closeLetterModal() {
+            letterModal.classList.add('opacity-0');
+            letterCard.classList.remove('scale-100');
+            letterCard.classList.add('scale-90');
+            setTimeout(() => {
+                letterModal.classList.add('hidden');
+            }, 300);
+        }
+
+
+        /* ---------------------------------------------------- */
+        /* 4. CONFETTI & VISUAL EFFECTS                         */
+        /* ---------------------------------------------------- */
+        function triggerConfettiCannon() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#FF6584', '#FFD1DC', '#FDE047', '#A78BFA', '#F43F5E']
+                });
+            }
+        }
+
+        function triggerHeartRain() {
+            if (typeof confetti === 'function') {
+                const end = Date.now() + 1.5 * 1000;
+                const colors = ['#f43f5e', '#ec4899', '#fda4af'];
+
+                (function frame() {
+                    confetti({
+                        particleCount: 3,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0 },
+                        colors: colors,
+                        shapes: ['circle']
+                    });
+                    confetti({
+                        particleCount: 3,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1 },
+                        colors: colors,
+                        shapes: ['circle']
+                    });
+
+                    if (Date.now() < end) {
+                        requestAnimationFrame(frame);
+                    }
+                }());
+            }
+        }
+
+        function triggerBalloons() {
+            playSoundPop();
+            for(let i = 0; i < 6; i++) {
+                const balloon = document.createElement('div');
+                balloon.innerText = ['🎈', '🎂', '💖', '💐', '✨', '🌸'][Math.floor(Math.random() * 6)];
+                balloon.className = 'fixed z-50 text-4xl select-none pointer-events-none transition-all';
+                balloon.style.left = `${Math.random() * 85 + 5}%`;
+                balloon.style.bottom = '-50px';
+                balloon.style.transition = 'all 3s cubic-bezier(0.2, 0.8, 0.2, 1)';
+                document.body.appendChild(balloon);
+
+                setTimeout(() => {
+                    balloon.style.bottom = '110vh';
+                    balloon.style.transform = `rotate(${Math.random() * 40 - 20}deg) scale(${1 + Math.random() * 0.5})`;
+                    balloon.style.opacity = '0.3';
+                }, 50);
+
+                setTimeout(() => {
+                    balloon.remove();
+                }, 3200);
+            }
+        }
+
+        function triggerCelebrationBurst() {
+            triggerConfettiCannon();
+            triggerHeartRain();
+            triggerBalloons();
+        }
+
+
+        /* ---------------------------------------------------- */
+        /* 5. BACKGROUND MELODY SYNTHESIZER (Happy Birthday)    */
+        /* ---------------------------------------------------- */
+        let isMusicPlaying = false;
+        let musicNoteTimer = null;
+        const musicIcon = document.getElementById('musicIcon');
+        const musicText = document.getElementById('musicText');
+
+        // Melody: Happy Birthday to You
+        const happyBirthdayMelody = [
+            { note: 261.63, dur: 350 }, // C4
+            { note: 261.63, dur: 350 }, // C4
+            { note: 293.66, dur: 700 }, // D4
+            { note: 261.63, dur: 700 }, // C4
+            { note: 349.23, dur: 700 }, // F4
+            { note: 329.63, dur: 1200 },// E4
+
+            { note: 261.63, dur: 350 }, // C4
+            { note: 261.63, dur: 350 }, // C4
+            { note: 293.66, dur: 700 }, // D4
+            { note: 261.63, dur: 700 }, // C4
+            { note: 392.00, dur: 700 }, // G4
+            { note: 349.23, dur: 1200 },// F4
+
+            { note: 261.63, dur: 350 }, // C4
+            { note: 261.63, dur: 350 }, // C4
+            { note: 523.25, dur: 700 }, // C5
+            { note: 440.00, dur: 700 }, // A4
+            { note: 349.23, dur: 700 }, // F4
+            { note: 329.63, dur: 700 }, // E4
+            { note: 293.66, dur: 1000 },// D4
+
+            { note: 466.16, dur: 350 }, // A#4
+            { note: 466.16, dur: 350 }, // A#4
+            { note: 440.00, dur: 700 }, // A4
+            { note: 349.23, dur: 700 }, // F4
+            { note: 392.00, dur: 700 }, // G4
+            { note: 349.23, dur: 1400 },// F4
+        ];
+
+        let currentNoteIndex = 0;
+
+        function playMelodyLoop() {
+            if (!isMusicPlaying) return;
+
+            const item = happyBirthdayMelody[currentNoteIndex];
+            
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle'; // Sweet music-box like chime
+                osc.frequency.setValueAtTime(item.note, audioCtx.currentTime);
+                
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (item.dur / 1000) * 0.9);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + (item.dur / 1000));
+            } catch (e) {}
+
+            currentNoteIndex = (currentNoteIndex + 1) % happyBirthdayMelody.length;
+            musicNoteTimer = setTimeout(playMelodyLoop, item.dur);
+        }
+
+        function toggleAudioMusic() {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            isMusicPlaying = !isMusicPlaying;
+
+            if (isMusicPlaying) {
+                musicIcon.classList.remove('fa-volume-xmark');
+                musicIcon.classList.add('fa-music', 'animate-spin');
+                musicText.innerText = "Musik: ON 🎵";
+                currentNoteIndex = 0;
+                playMelodyLoop();
+            } else {
+                clearTimeout(musicNoteTimer);
+                musicIcon.classList.remove('fa-music', 'animate-spin');
+                musicIcon.classList.add('fa-volume-xmark');
+                musicText.innerText = "Musik: OFF 🔇";
+            }
+        }
+
+        // Auto trigger initial celebration on load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                triggerConfettiCannon();
+            }, 800);
+        });
+    </script>
+</body>
+</html>
